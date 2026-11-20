@@ -555,15 +555,21 @@ LEXACTIVATOR_API int LA_CC SetTlsPeerVerification(uint32_t enable);
    are probed automatically when verification is enabled. See SetTlsPeerVerification()
    for the list of candidate paths used during automatic resolution.
 
+   When a path is provided, only the provided path(s) are used and the standard system
+   paths are not added. Pass NULL for any source you don't want to use. Passing NULL for
+   both arguments resets the trust store to the standard system paths.
+
+   If either path is provided and does not exist, LA_E_FILE_PATH is returned and no
+   change is made.
+
    NOTE: This function is only supported on Linux. It only configures the trust store;
-   call SetTlsPeerVerification(1) to enable verification. If both arguments are NULL or
-   point to unresolvable paths, standard system paths are used.
+   call SetTlsPeerVerification(1) to enable verification.
 
    PARAMETERS:
    * caBundleFilePath - path to a certificate bundle file (CURLOPT_CAINFO)
    * caDirectoryPath - path to a directory of CA certificates (CURLOPT_CAPATH)
 
-   RETURN CODES: LA_OK
+   RETURN CODES: LA_OK, LA_E_FILE_PATH
 */
 LEXACTIVATOR_API int LA_CC SetTlsTrustStore(CSTRTYPE caBundleFilePath, CSTRTYPE caDirectoryPath);
 
