@@ -583,7 +583,7 @@ LEXACTIVATOR_API int LA_CC SetTlsTrustStore(CSTRTYPE caBundleFilePath, CSTRTYPE 
 
     RETURN CODES: LA_OK, LA_FAIL
 */
-LEXACTIVATOR_API int LA_CC SetRuntimeInfoInternal(const char* runtimeInfo);
+LEXACTIVATOR_API int LA_CC SetRuntimeInfoInternal(CSTRTYPE runtimeInfo);
 
 /*
     FUNCTION: GetProductMetadata()

@@ -33,9 +33,9 @@ func init() {
 	if version := regexp.MustCompile(`go(\d+(\.\d+)*)`).FindStringSubmatch(runtime.Version()); version != nil {
 		runtimeInfo = "Go/" + version[1]
 	}
-	cRuntimeInfo := C.CString(runtimeInfo)
+	cRuntimeInfo := goToCString(runtimeInfo)
 	C.SetRuntimeInfoInternal(cRuntimeInfo)
-	C.free(unsafe.Pointer(cRuntimeInfo))
+	freeCString(cRuntimeInfo)
 }
 
 type callbackType func(int)
