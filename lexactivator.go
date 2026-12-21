@@ -20,9 +20,23 @@ void newReleaseUpdateCallbackCgoGateway(int status, const char* releaseJson, voi
 import "C"
 import (
 	"encoding/json"
+	"regexp"
+	"runtime"
 	"strings"
 	"unsafe"
 )
+
+// Adds "Go/<version>" to the User-Agent of the native library's requests. runtime.Version()
+// is "go1.23.4" or "devel go1.24-abc1234 ..."; the numbers after "go" are the version.
+func init() {
+	runtimeInfo := "Go"
+	if version := regexp.MustCompile(`go(\d+(\.\d+)*)`).FindStringSubmatch(runtime.Version()); version != nil {
+		runtimeInfo = "Go/" + version[1]
+	}
+	cRuntimeInfo := C.CString(runtimeInfo)
+	C.SetRuntimeInfoInternal(cRuntimeInfo)
+	C.free(unsafe.Pointer(cRuntimeInfo))
+}
 
 type callbackType func(int)
 type releaseCallbackType func(int, *Release, interface{})
