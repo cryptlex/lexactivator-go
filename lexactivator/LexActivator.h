@@ -574,6 +574,18 @@ LEXACTIVATOR_API int LA_CC SetTlsPeerVerification(uint32_t enable);
 LEXACTIVATOR_API int LA_CC SetTlsTrustStore(CSTRTYPE caBundleFilePath, CSTRTYPE caDirectoryPath);
 
 /*
+    FUNCTION: SetRuntimeInfoInternal()
+
+    PURPOSE: Internal, called by the wrapper when it loads. Appends "Name" or
+    "Name/version" product tokens, separated by single spaces and at most 128
+    characters in all, to the User-Agent.
+    The first call wins.
+
+    RETURN CODES: LA_OK, LA_FAIL
+*/
+LEXACTIVATOR_API int LA_CC SetRuntimeInfoInternal(CSTRTYPE runtimeInfo);
+
+/*
     FUNCTION: GetProductMetadata()
 
     PURPOSE: Gets the product metadata as set in the dashboard.
